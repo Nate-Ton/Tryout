@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Notes{% endblock %}
+
+{% block content %}
+    <div class="split-container">
+        <div class="split-left">
+            <form action="{{ url_for('views.notes') }}" method="post" enctype="multipart/form-data">
+                <label for="file-input">Insert File:</label>
+                <input type="file" id="file-input" name="file" accept=".png,.jpg,.jpeg,.gif,.pdf,.txt,.csv,.json,.md">
+                <button type="submit">Submit</button>
+            </form>
+
+            <div class="file-viewer">
+                {% if uploaded_file_url %}
+                    {% if file_type in ['png', 'jpg', 'jpeg', 'gif'] %}
+                        <img src="{{ uploaded_file_url }}" alt="Uploaded preview">
+                    {% elif file_type == 'pdf' %}
+                        <iframe src="{{ uploaded_file_url }}" title="Document preview"></iframe>
+                    {% else %}
+                        <div id="file-text-container" class="file-text-container" data-file-url="{{ uploaded_file_url }}">
+                            <pre id="file-text-content" class="file-text-content">{{ file_text or 'Loading file content...' }}</pre>
+                        </div>
+                        <div class="file-link">
+                            <p>Uploaded file:</p>
+                            <a href="{{ uploaded_file_url }}" target="_blank">{{ uploaded_file_url.split('/')[-1] }}</a>
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <div class="file-viewer-placeholder">
+                        Upload a document or image and press Submit to preview it here.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+
+        <div class="split-right">
+            <div id="adp-results" class="adp-results" style="display: none;">
+                <h2>Automatic Notes</h2>
+                <form method="POST">
+                    <div class="note-box">
+                        <div class="note-header" contenteditable="true">Title</div>
+                    <div class="d-flex" id="wrapper" id="highlighted-content">
+                        <div id="page-content-wrapper">
+                            <div class="container-fluid p-4">
+                            </div>
+                        </div>
+                    </div>
+                        <div contenteditable="true"></div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="adp-input">
+                <div id="notes-section">
+                    <h2>Manual Notes</h2>
+                    <!-- Search box for filtering input and output boxes -->
+                    <input type="text" id="search-input" placeholder="Search notes..." style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                    <div id="card-content-container">
+                        <!-- Input boxes appear on the left (blue highlights) -->
+                        <ul id="input-box"></ul>
+                        <!-- Output boxes appear on the right (green highlights) -->
+                        <ul id="output-box"></ul>
+                    </div>
+                    <button id="enter-btn">Enter</button>
+                    <button id="delete-btn">Delete</button>
+                </div>
+                <div id="page-content-wrapper">
+                    <!-- Popup for Outputs -->
+                    <div id="output-popup" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:white; border:2px solid black; padding:20px;">
+                    <p id="popup-text"></p>
+                    <button onclick="closePopup()">Exit</button>
+                    </div>
+                    <form class="container-fluid p-4">
+                        <!-- Child templates will go here -->
+                    </form>
+                </div>
+                <button id="process-adp-btn">Process</button>
+            </div>
+
+            <div>
+                <button type="submit" class="save-btn">Save Note to Handmade</button>
+            </div>
+        </div> 
+    </div>
+
+    <div id="outputs-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+{% endblock %}

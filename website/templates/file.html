@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Donate{% endblock %}
+
+{% block content %}
+<div class="file-page-wrapper">
+    <aside id="file-menu-panel">
+        <h3>File Menu</h3>
+        <ul class="file-menu-list">
+            {% for item in file_menu_items %}
+            <li><button type="button" class="file-menu-action" data-action="{{ item.action }}">{{ item.name }}</button></li>
+            {% endfor %}
+        </ul>
+        <input type="file" id="file-open-input" style="display:none;" />
+    </aside>
+
+    <main class="file-content">
+        <button id="toggle-file-menu" class="file-menu-toggle">Open File Menu</button>
+    </main>
+</div>
+{% endblock %}

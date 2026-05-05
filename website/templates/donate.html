@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Donate{% endblock %}
+
+{% block content %}
+<!-- add subscriptions when we have them -->
+    <h1>Welcome to the Donate page!</h1>
+    <p>Since KelpNote is a free program, we rely on ads 
+        and donations to keep it running
+        and to continue improving it. Your support helps
+        us cover the costs of hosting, development, and
+        maintenance, allowing us to provide a high-quality
+        note-taking experience for everyone!</p>
+    <br>
+    <div>
+        <label for="payment">Card Payment Methods:</label>
+        <select id="payment" name="payment">
+            <option>Visa</option>
+            <option>Apple Pay</option>
+            <option>Google Pay</option>
+            <option>PayPal</option>
+            <option>Donate :]</option>
+        </select>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="Free option">Free Option</label>
+        <button>Watch an ad</button>
+    </div>
+    <br>
+{% endblock %}

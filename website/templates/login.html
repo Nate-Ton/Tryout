@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+    <!-- replace <form action="index.php" method="post" when you have a backend
+      script and place to sumbit sensitive information -->
+    <form method="POST">
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input 
+                type="email"
+                class="form-control"
+                id="email"
+                name="email" 
+                required
+            />
+        </div>
+                <div class="form-group">
+            <label for="password">Password:</label>
+            <input 
+                type="password"
+                class="form-control"
+                id="password" 
+                name="password"
+                required
+            />
+        </div>
+        <br>
+        <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <p>Minimum username and password length: 5 characters</p>
+    <p>Maximum username and password length: 20 characters</p>
+
+    <p>Don't have an account?</p>
+    <a style="background-color: #41b0ff;" id="sign-up" href="/sign-up">Sign-up!</a>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Handmade{% endblock %}
+
+{% block content %}
+    <div class="handmade-page-wrapper">
+        <aside class="sidebar">
+            <h3>Notebooks</h3>
+            <ul class="notebook-list">
+                {% for section in sections %}
+                <li>
+                    <strong>{{ section.name }}</strong>
+                    <ul>
+                        {% for page in section.pages %}
+                        <li><a href="/page/{{ page.id }}">{{ page.title }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </li>
+                {% endfor %}
+            </ul>
+        </aside>
+
+        <section class="handmade-content">
+            <div class="note-canvas" id="onenote-canvas">
+                <div class="note-metadata">
+                    <span class="note-title" contenteditable="true" data-placeholder="Add title..."></span>
+                    <span class="note-date" contenteditable="true" data-placeholder="Add date...">{{ current_date }}</span>
+                </div>
+                <!-- Free-form content containers will be added here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Printout OneNote / File link -->
+    {% if uploaded_file_url %}
+        <div class="file-link">
+            <p>Uploaded file:</p>
+            <a href="{{ uploaded_file_url }}" target="_blank">{{ uploaded_file_url.split('/')[-1] }}</a>
+        </div>
+    {% endif %}
+{% endblock %}

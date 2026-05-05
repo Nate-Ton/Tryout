@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <title>{% block title %}Index{% endblock %}</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='Style.CSS') }}">
+    
+    
+    <meta charset="UTF-8">
+    <meta name="description" content="Free note creator for digital notes making">
+    <meta name="keywords" content="notes, free, docs, handwritten to digital, OCR">
+    <meta name="author" content="Kale">
+    <meta name="copyright" content="KelpNote 2026">
+    <meta name="rating" content="general">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+
+<body>
+
+    <header>
+    <nav>
+        <input type="checkbox" id="check">
+        <label for="check" class="checkbtn">
+            <div class="menu"></div>
+            <div class="menu"></div>
+            <div class="menu"></div>
+        </label>
+
+        <img rel="icon" src="../static/Kelp_icon.png" alt="Kelp icon" class="icon" href="{{ url_for('views.news') }}">
+
+        <ul class="nav-buttons">
+            {% if user.is_authenticated %}
+                <li><a class="active" style="background-color: #eae9e9c7;" id="news" href="{{ url_for('views.news') }}">News</a></li>
+                <li><a class="active" style="background-color: #c6b5ff;" id="file" href="/file">File</a></li>
+                <li><a class="active" style="background-color: #a7e0f7;" id="notes" href="/notes">Notes</a></li>
+                <li><a class="active" style="background-color: #f4aad4;" id="handmade" href="/handmade">Handmade</a></li>
+                <li><a class="active" style="background-color: #aff285;" id="learning" href="/learning">Learning</a></li>
+                <li><a class="active" style="background-color: #f7b769;" id="sign-up" href="/logout">Logout</a></li>
+                <li><a class="active" style="background-color: #ed8181;" id="donate" href="/donate">Donate</a></li>
+                <li><a class="active" style="background-color: #ffffff;" id="profile" href="/profile">Profile</a></li>
+            {% else %}
+                <li><a class="active" style="background-color: #eae9e9c7;" id="news" href="{{ url_for('views.news') }}">News</a></li>
+                <li><a class="active" style="background-color: #c6b5ff;" id="file" href="/file">File</a></li>
+                <li><a class="active" style="background-color: #a7e0f7;" id="notes" href="/notes">Notes</a></li>
+                <li><a class="active" style="background-color: #f4aad4;" id="handmade" href="/handmade">Handmade</a></li>
+                <li><a class="active" style="background-color: #aff285;" id="learning" href="/learning">Learning</a></li>
+                <li><a class="active" style="background-color: #f7b769;" id="login" href="/login">Login</a></li>
+                <li><a class="active" style="background-color: #ed8181;" id="donate" href="/donate">Donate</a></li>
+            {% endif %}
+        </ul>
+        <ul class="sub-nav-btns">
+            {% if handmade_sub_nav %}
+            {% for item in handmade_sub_nav %}
+            <li><a id="{{ item }}">{{ item.title() }}</a></li>
+            {% endfor %}
+            {% endif %}
+            {% if notes_sub_nav %}
+            {% for item in notes_sub_nav %}
+            <li><a id="{{ item }}">{{ item.title() }}</a></li>
+            {% endfor %}
+            {% endif %}
+        </ul>
+    </nav>
+
+    <nav id="secondary-nav" style="display: none;">
+        <div class="submenu-group notes-group">
+            <ul id="file-submenu" class="submenu-list" style="display: none;">
+                <li><a id="question" onclick="setMode('question', $(this))">Question</a></li>
+                <li><a id="answer" onclick="setMode('answer', $(this))">Answer</a></li>
+                <li><a id="mult-choice" onclick="setMode('multiple-choice', $(this))">Multiple Choice</a></li>
+                <li><a id="audio" onclick="setMode('audio', $(this))">Audio</a></li>
+                <li><a id="hint" onclick="setMode('hint', $(this))">Hint</a></li>
+            </ul>
+            <ul id="paper-submenu" class="submenu-list" style="display: none;">
+                <li><a id="insert-space">Insert Space</a></li>
+                <li><a id="question">Question</a></li>
+                <li><a id="answer">Answer</a></li>
+                <li><a id="lasso-select">Lasso Select</a></li>
+            </ul>
+            <ul id="YT-submenu" class="submenu-list" style="display: none;">
+                <li><a id="question">Question</a></li>
+                <li><a id="answer">Answer</a></li>
+                <li><a id="mult-choice">Multiple Choice</a></li>
+                <li><a id="audio">Audio</a></li>
+                <li><a id="hint">Hint</a></li>
+            </ul>
+        </div>
+        <div class="submenu-group handmade-group">
+            <ul id="text-submenu" class="submenu-list" style="display: none;">
+                <select id="fontSelector" onchange="changeFont()">
+                    <option value="Arial" style="font-family: Arial;">Arial</option>
+                    <option value="Georgia" style="font-family: Georgia;">Georgia</option>
+                    <option value="Courier New" style="font-family: 'Courier New';">Courier New</option>
+                    <option value="Times New Roman" style="font-family: 'Times New Roman';">Times New Roman</option>
+                    <option value="Verdana" style="font-family: Verdana;">Verdana</option>
+                    <option value="Roboto" style="font-family: 'Roboto';">Roboto</option>
+                    <option value="Google Sans" style="font-family: 'Google Sans';">Google Sans</option>
+                </select>
+                <li><a id="minus">-</a></li>
+                <select id="fontsizeSelector" onchange="changeFontsize()">
+                    <option value="8">8</option>
+                    <option value="10">10</option>
+                    <option value="12">12</option>
+                    <option value="14">14</option>
+                    <option value="16">16</option>
+                    <option value="18">18</option>
+                    <option value="20">20</option>
+                    <option value="22">22</option>
+                    <option value="24">24</option>
+                    <option value="26">26</option>
+                    <option value="28">28</option>
+                    <option value="30">30</option>
+                    <option value="36">36</option>
+                    <option value="48">48</option>
+                    <option value="72">72</option>
+                </select>
+                <li><a id="plus">+</a></li>
+                <li><a id="bold">Bold</a></li>
+                <li><a id="italic">Italic</a></li>
+                <li><a id="underline">Underline</a></li>
+                <li><a id="font-color">Font Color</a></li>
+                <li><a id="list">List</a></li>
+                <li><a id="alignment">Alignment</a></li>
+                <li><a id="equation">Equation</a></li>
+            </ul>
+            <ul id="insert-submenu" class="submenu-list" style="display: none;">
+                <li><a id="image">Image</a></li>
+                <li><a id="file-viewer">File Viewer</a></li>
+                <li><a id="table">Table</a></li>
+                <li><a id="chart">Chart</a></li>
+                <li><a id="reference">Reference</a></li>
+                <li><a id="link">Link</a></li>
+                <li><a id="add-page">+ Page</a></li>
+                <li><a id="background">Background</a></li>
+            </ul>
+            <ul id="draw-submenu" class="submenu-list" style="display: none;">
+                <li><a id="mouse">Mouse</a></li>
+                <li><a id="draw-tools">Drawing Tools</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                {% if category == 'error' %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <span class="alert-text">{{ message }}</span>
+                    <button type="button" class="close" data-dismiss="alert">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {% else %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <span class="alert-text">{{ message }}</span>
+                    <button type="button" class="close" data-dismiss="alert">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    </header>
+
+    <main>
+        
+        <div class="container">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+<!-- Which of these Bootstraps is making my alert buttons work? use chatk (IDK) -->
+    <script
+      src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+      integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+      integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+      integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+      crossorigin="anonymous"
+    ></script>
+
+
+    <script
+      type="text/javascript"
+      src="{{ url_for('static', filename='main.js/functions.js') }}"
+    ></script>
+
+    </main>
+</body>
+
+
+    <footer>
+
+        <div id="footer">
+            author: Kale<br>
+            copyright: KelpNote 2026<br>
+        </div>
+
+    </footer>
+
+
+</html>
